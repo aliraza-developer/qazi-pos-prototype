@@ -115,3 +115,19 @@ Summary cards now use a neutral surface, a small tinted icon, a large tabular nu
 Page titles name the actual task. Metadata contrast, touch targets, search hints, receipt alignment, chart labels and phone safe-area spacing have been improved. Account, invoice, product and purchase lists paginate at eight records, with search resetting to the first page. This keeps long mobile lists manageable while exports still include the full permitted dataset.
 
 Additional visual checks: `node tests/design-qa.cjs` (same Playwright environment options as the smoke test). These cover neutral card surfaces, hover state, value stability, large-number fit, responsive metric screens, reduced motion, pagination and search reset.
+
+## Managed catalog hierarchy
+
+The user-approved hierarchy is implemented in **Products → Hierarchy**. Groups contain subgroups, subgroups contain sellable products, and each product independently references Brand/Publisher and class/variant. The sample **Pencils → Colour pencils → Dux Colour Pencil Set** has **Dux** as its brand. POS and inventory can filter **Group → Subgroup → Brand/Publisher**. Brand is not duplicated as a category node, so the same brand can occur under multiple groups.
+
+Owner and Manager can create and rename groups/subgroups. Names are unique per level (subgroups are unique within their parent), and renaming updates assigned catalog products using stable group/subgroup IDs. Completed invoice snapshots, quantities, and prices are preserved. Product forms require a valid subgroup belonging to the chosen group. Create the group/subgroup in Hierarchy before assigning it. Salesman can browse/filter the hierarchy but cannot manage it; edits require online mode, while existing classification is available to offline checkout.
+
+The hierarchy tree shows product counts, brands/publishers, class/variant and stock. Expand a group to see its subgroups. Empty groups are retained for later product assignment. Group and subgroup management is available through a Products action rather than adding another bottom-bar destination.
+
+The confirmed video labels **Books** and **Colouring items** remain; the full original taxonomy was not shown. **Pencils → Colour pencils → Dux** is the user-provided example. Remaining sample assignments are proposed, editable labels rather than an exact extraction from the video. Existing browser data is migrated without resetting transaction history.
+
+Run `node tests/hierarchy.cjs` with the same Playwright environment as the other browser checks to verify linked selection, inventory filters, group creation, dependent subgroup validation, cascading renames, duplicate protection, permissions, persistence and phone layouts.
+
+## Workspace header
+
+The header shows connection/sync status on the left and the active demo user's name, avatar and role on the right. Page titles remain in the workspace, avoiding a duplicate Point of sale label on phones. Selecting the identity opens the account menu. The hamburger and More continue to open secondary navigation.
