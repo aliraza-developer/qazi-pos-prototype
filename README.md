@@ -107,3 +107,11 @@ The smoke checks cover role-route/action/mutation restrictions, own-sales isolat
 ## Mobile navigation
 
 The bottom bar contains only primary tasks plus **More**. Salesman sees Point of sale and Sales history; Manager sees Sales history, Products and Purchases; Owner sees Point of sale, Sales history and Reports. The hamburger in the header or More opens the same side menu for additional role-permitted screens, connection status, demo account switching and help. Settings, khata and other secondary tasks stay out of the bottom bar. Selecting a destination closes the menu; Escape, the close button, and the backdrop dismiss it. Desktop retains the full sidebar.
+
+## Design QA refinements
+
+Summary cards now use a neutral surface, a small tinted icon, a large tabular numeral, and secondary labels. Currency is visually smaller than the amount. Hover adds a subtle lift and shadow without changing values or implying that cards are buttons; reduced-motion users get a static treatment. No invented growth percentages are shown. Long amounts and card text are checked across 320–1440px.
+
+Page titles name the actual task. Metadata contrast, touch targets, search hints, receipt alignment, chart labels and phone safe-area spacing have been improved. Account, invoice, product and purchase lists paginate at eight records, with search resetting to the first page. This keeps long mobile lists manageable while exports still include the full permitted dataset.
+
+Additional visual checks: `node tests/design-qa.cjs` (same Playwright environment options as the smoke test). These cover neutral card surfaces, hover state, value stability, large-number fit, responsive metric screens, reduced motion, pagination and search reset.
