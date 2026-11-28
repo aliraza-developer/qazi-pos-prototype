@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');const path=require('node:path');const fs=require('node:fs');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const root=path.resolve(__dirname,'..');const out=path.join(root,'test-results');fs.mkdirSync(out,{recursive:true});
-(async()=>{const b=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_CHROME||'/opt/google/chrome/chrome',args:['--no-sandbox']});const context=await b.newContext({viewport:{width:1440,height:1000}});const p=await context.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));try{
+(async()=>{const b=await chromium.launch({headless:true,executablePath:process.env.PLAYWRIGHT_CHROME||'/opt/google/chrome/chrome',args:['--no-sandbox']});const context=await b.newContext({viewport:{width:1440,height:1000}});const p=await context.newPage();await p.addInitScript(()=>sessionStorage.setItem('qazi-demo-session','1'));const errors=[];p.on('pageerror',e=>errors.push(e.message));try{
  await p.goto(process.env.POS_URL||'http://127.0.0.1:8776');await p.locator('#role-button').click();await p.locator('[data-switch-account="owner-1"]').click();await p.locator('[data-page="sales"]').click();
  assert.equal(await p.locator('.metric').count(),4);assert.equal(await p.locator('.metric.featured').count(),0);
  const before=await p.locator('.metric strong').allTextContents();assert.equal(await p.locator('.metric').first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)');

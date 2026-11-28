@@ -132,8 +132,10 @@ Run `node tests/hierarchy.cjs` with the same Playwright environment as the other
 
 The header shows connection/sync status on the left and the active demo user's name, avatar and role on the right. Page titles remain in the workspace, avoiding a duplicate Point of sale label on phones. Selecting the identity opens the account menu. The hamburger and More continue to open secondary navigation.
 
-## GitHub repository and Pages
+## Demo login and publishing
 
-Private repository: https://github.com/aliraza-developer/qazi-pos-prototype
+The entry screen offers Owner, Salesperson, and Inventory Manager accounts. Continue enters that account's permitted workspace; the account menu supports switching and logout. The demo session lasts in the current tab, survives reload, and signs out explicitly via Log out. Drafts remain isolated per user. These are public demo accounts without passwords; this client-side screen is not authentication or access protection.
 
-The prototype has been pushed to `main` and includes `.nojekyll` for static GitHub Pages hosting. Pages activation was rejected because the current account plan does not support Pages for this private repository. Repository visibility has been kept private. Publishing through GitHub Pages requires an eligible plan for a private repository, or explicit approval to change this repository to public. A publicly published Pages site is normally public even when its source repository is private.
+Public source: https://github.com/aliraza-developer/qazi-pos-prototype
+
+GitHub Pages serves the static app from main. GitHub Pages has no built-in password protection for this public site. Real protected access requires server-side authentication or a hosting access-control service.
