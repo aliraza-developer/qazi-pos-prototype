@@ -10,7 +10,7 @@ Open `index.html` directly for the basic prototype, or serve the folder to enabl
 python3 -m http.server 8776
 ```
 
-Then visit `http://localhost:8776`. No dependencies, build, API key, CDN, account, or internet connection is required. The service worker requires localhost or HTTPS and an initial successful load. No GitHub remote or deployment is configured.
+Then visit `http://localhost:8776`. No dependencies, build, API key, CDN, account, or internet connection is required. The service worker requires localhost or HTTPS and an initial successful load. The source is backed by the private GitHub repository linked below. GitHub Pages is not currently enabled.
 
 ## Try the prototype
 
@@ -66,7 +66,7 @@ node tests/smoke.cjs
 
 Set `POS_URL`, `PLAYWRIGHT_CHROME`, or `PLAYWRIGHT_MODULE` when needed. Tests use an isolated browser context and never modify your normal demo data.
 
-The repository is local only. No code or client information is pushed to GitHub.
+The prototype source is stored in a private GitHub repository. Its sample product, customer, supplier and transaction data is synthetic.
 
 ## Roles and permissions
 
@@ -131,3 +131,9 @@ Run `node tests/hierarchy.cjs` with the same Playwright environment as the other
 ## Workspace header
 
 The header shows connection/sync status on the left and the active demo user's name, avatar and role on the right. Page titles remain in the workspace, avoiding a duplicate Point of sale label on phones. Selecting the identity opens the account menu. The hamburger and More continue to open secondary navigation.
+
+## GitHub repository and Pages
+
+Private repository: https://github.com/aliraza-developer/qazi-pos-prototype
+
+The prototype has been pushed to `main` and includes `.nojekyll` for static GitHub Pages hosting. Pages activation was rejected because the current account plan does not support Pages for this private repository. Repository visibility has been kept private. Publishing through GitHub Pages requires an eligible plan for a private repository, or explicit approval to change this repository to public. A publicly published Pages site is normally public even when its source repository is private.
