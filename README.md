@@ -15,7 +15,7 @@ Then visit `http://localhost:8776`. No dependencies, build, API key, CDN, accoun
 ## Try the prototype
 
 1. The first visit opens a sample draft with one book and two notebooks. Search by title, publisher, class, item code, or barcode. Press Enter to add an exact code or a single matching product.
-2. Add products, adjust quantities, switch R1/R2/R3 prices, or apply a fixed order discount.
+2. Add products, adjust quantities, choose Regular, Discounted, or Wholesale for each item, or apply a fixed order discount. Adding a product or scanning its barcode always asks which selling price to use.
 3. Select a customer for khata sales. Cash requires full payment; khata supports partial payment and adds the remainder to the customer account.
 4. Confirm a sale. View or print the receipt, then check Sales history, Products, Customer khata, and Reports.
 5. Open the top-right connection control, enable simulated offline mode, and complete a sale. It appears as Pending sync. Disable simulated offline mode to mark pending demo sales synced.
@@ -24,13 +24,13 @@ Then visit `http://localhost:8776`. No dependencies, build, API key, CDN, accoun
 8. In Customer khata, open an account and receive a payment. Switch to Suppliers to record supplier payments.
 9. Add or edit products, export catalog/sales/ledgers, edit store and receipt details, or reset the demo from Settings.
 
-Keyboard shortcuts: `/` search, `F2` new sale, `F8` checkout, `?` help, `Esc` close dialog. On phones, use View order to switch between the catalog and bill.
+Keyboard shortcuts: `/` search, `F2` new sale, `F8` checkout, `?` help, `Esc` close dialog. On phones and smaller tablets, use Review order to move from the compact product list to the bill. Each added product opens a three-price choice; cancelling leaves the order unchanged. The price can be changed from its own order line.
 
 ## Included screens
 
-- Point of sale: searchable catalog, categories, stock indicators, price tiers, customer selection, quantity controls, fixed discount, hold/resume one draft, cash/card/khata checkout, printable receipts.
+- Point of sale: searchable catalog, categories, stock indicators, per-item price selection, customer selection, quantity controls, fixed discount, hold/resume one draft, cash/card/khata checkout, printable receipts.
 - Sales history: searchable invoices, payment and synchronization status, receipt reprint, CSV export.
-- Products: search, retail/regular/wholesale prices, stock, product create/edit, unique SKU/barcode checks, CSV export.
+- Products: search, regular/discounted/wholesale prices, stock, product create/edit, unique SKU/barcode checks, CSV export.
 - Purchases: supplier invoice, multiple lines, cash/credit purchase, stock and cost updates, invoice details.
 - Customer khata: customer and supplier accounts, opening balances, running ledger, payments, ledger CSV export.
 - Reports: current period sales, transactions, average basket, gross profit, daily chart, category totals, CSV export.
@@ -40,11 +40,11 @@ Keyboard shortcuts: `/` search, `F2` new sale, `F8` checkout, `?` help, `Esc` cl
 
 All data is synthetic and stored under `qazi-pos-prototype-v1` in this browser’s localStorage. Sample dates are relative to the current Karachi business date. The historical sample purchases/sales and opening balances represent an already operating shop; stock starts at the current sample on-hand position, not zero. New transactions update stock and account entries together in the demo state.
 
-This is an interaction prototype, not a production POS or a payment system. “Synced” simulates server acceptance; there is no backend, payment gateway, bank connection, account authentication, staff authorization, or multi-device synchronization. Simulated offline mode and real browser network state are both respected. Product edits, purchases, customer creation, and standalone account payments require online mode; sales can continue offline. Offline khata uses a potentially stale local balance.
+This is an interaction prototype, not a production POS or a payment system. “Synced” simulates server acceptance; there is no backend, payment gateway, bank connection, real account authentication, server-enforced authorization, or multi-device synchronization. Simulated offline mode and real browser network state are both respected. Product edits, purchases, customer creation, and standalone account payments require online mode; sales can continue offline. Offline khata uses a potentially stale local balance.
 
-Card checkout records a payment already received externally. Receipts and reports exclude tax because a tax policy was not confirmed. Discounts are fixed amounts at order level. R1 retail, R2 regular, and R3 wholesale are prototype labels awaiting confirmation. Gross profit uses unit cost captured at sale time and excludes expenses. Product prices are captured in completed invoices; later edits do not reprice history. New purchases use weighted-average cost; the legacy system’s costing policy still needs confirmation.
+Card checkout records a payment already received externally. Receipts and reports exclude tax because a tax policy was not confirmed. Discounts are fixed amounts at order level. R1 is Regular, R2 is Discounted, and R3 is Wholesale, following the user’s pricing clarification. Prices are chosen per line, not for the whole bill. Gross profit uses unit cost captured at sale time and excludes expenses. Product prices are captured in completed invoices; later edits do not reprice history. New purchases use weighted-average cost; the legacy system’s costing policy still needs confirmation.
 
-The demo blocks quantities beyond this device’s stock and duplicate product codes/barcodes. It does not implement cross-device overselling, fiscal invoice rules, returns, reversals, purchase-cost allocation, overpayments, invoice settlement allocation, complete accounting, imports, backup restoration, or user roles. Exports are for review, not a complete disaster recovery system. Browser storage may be cleared or lost and is not production-grade transaction durability. Data is isolated by browser origin; changing ports or switching between file and HTTP creates a separate workspace.
+The demo blocks quantities beyond this device’s stock and duplicate product codes/barcodes. It does not implement cross-device overselling, fiscal invoice rules, returns, reversals, purchase-cost allocation, overpayments, invoice settlement allocation, complete accounting, imports, backup restoration, or production identity management. Exports are for review, not a complete disaster recovery system. Browser storage may be cleared or lost and is not production-grade transaction durability. Data is isolated by browser origin; changing ports or switching between file and HTTP creates a separate workspace.
 
 ## Files
 
@@ -67,3 +67,39 @@ node tests/smoke.cjs
 Set `POS_URL`, `PLAYWRIGHT_CHROME`, or `PLAYWRIGHT_MODULE` when needed. Tests use an isolated browser context and never modify your normal demo data.
 
 The repository is local only. No code or client information is pushed to GitHub.
+
+## Roles and permissions
+
+The prototype opens as **Salesman**. Use the account control in the header to switch demo identities. This control is intentionally available to demonstrate each role; it is not a login system.
+
+| Capability | Salesman | Manager | Owner |
+| --- | --- | --- | --- |
+| Create, edit a draft, and complete sale invoices | Yes | No | No |
+| View invoices and print receipts | Own only | All | All |
+| Manage products and purchases | No | Yes | Yes |
+| Manage customer/supplier accounts and payments | No | Yes | Yes |
+| Select a customer at checkout | Yes | No checkout | No checkout |
+| Store and profit reports | No | Yes | Yes |
+| Store settings and team-role assignments | No | No | Yes |
+
+Owner can assign roles in Settings → Team & access. At least one Owner must remain. Sale creation remains exclusive to the Salesman role. Routes, actions, forms, shortcuts, and sale mutation functions check the current permission; restriction is not just a hidden button. Invoice records include the creating user and operator. Drafts and held orders are isolated by demo user, and salesmen see/export only their own sales. Role changes and demo account selections are recorded locally in an access log.
+
+The page and localStorage are under the browser user's control. These checks demonstrate intended RBAC behavior; production must authenticate users and enforce the same rules on every API and data query.
+
+## Category evidence and hierarchy
+
+The first version used sample groups (Books, Notebooks, Stationery, Accessories). These were not an exact legacy taxonomy. The video shows **Group / Category** and **Sub Group** as separate fields, with publisher, author, class, and unit as other dimensions.
+
+- Around **02:30**, Item Coding visibly shows **COLOURING ITEMS** and a colour-pencil-related subgroup.
+- Around **09:30**, Item Coding visibly shows **BOOKS**, a subgroup field, publisher, and class rows.
+- The full category/subgroup catalog is not readable or fully demonstrated, so exact names and mappings cannot be recovered from this recording alone.
+
+This version stores both `category` (legacy Group / Category) and `subgroup`, supports subgroup filtering in the catalog, and lets authorized staff edit either field. The sample Books and Colouring items groups reflect visible labels. Paper products, Stationery, Accessories, and the sample subgroups (School books, Workbooks, Notebooks, Registers, Ballpoints, Colour pencils, Book covers, Geometry sets) are proposed demo organization, **not verified transcriptions**. Confirm these or import the actual lists before implementation. Prices, product examples, stock levels, and account balances remain synthetic.
+
+Existing browser data is upgraded in place: transaction history is retained, legacy draft lines acquire explicit price snapshots, and the current group/subgroup model is added. Reset demo restores the updated samples. Browser data remains tied to its origin.
+
+## Responsive behavior
+
+Desktop keeps the catalog and order side by side. At 900px and below, browsing and order review are separate steps with a clear Review order control. Phones show compact, full-width product rows, larger touch targets, role-appropriate bottom navigation, vertically stacked forms, and labeled record cards instead of wide tables. Group filters can scroll horizontally inside their own row. The permission comparison becomes labeled cards with a separate value for each role.
+
+The smoke checks cover role-route/action/mutation restrictions, own-sales isolation, owner role changes, mixed per-line prices, barcode prompts, stock reconciliation, customer collections, purchasing, exports, actual offline recovery, and layouts from 320px through 1440px.
