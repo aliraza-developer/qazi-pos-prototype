@@ -103,3 +103,7 @@ Existing browser data is upgraded in place: transaction history is retained, leg
 Desktop keeps the catalog and order side by side. At 900px and below, browsing and order review are separate steps with a clear Review order control. Phones show compact, full-width product rows, larger touch targets, role-appropriate bottom navigation, vertically stacked forms, and labeled record cards instead of wide tables. Group filters can scroll horizontally inside their own row. The permission comparison becomes labeled cards with a separate value for each role.
 
 The smoke checks cover role-route/action/mutation restrictions, own-sales isolation, owner role changes, mixed per-line prices, barcode prompts, stock reconciliation, customer collections, purchasing, exports, actual offline recovery, and layouts from 320px through 1440px.
+
+## Mobile navigation
+
+The bottom bar contains only primary tasks plus **More**. Salesman sees Point of sale and Sales history; Manager sees Sales history, Products and Purchases; Owner sees Sales history, Products and Reports. The hamburger in the header or More opens the same side menu for additional role-permitted screens, connection status, demo account switching and help. Settings, khata and other secondary tasks stay out of the bottom bar. Selecting a destination closes the menu; Escape, the close button, and the backdrop dismiss it. Desktop retains the full sidebar.
