@@ -219,7 +219,7 @@ document.addEventListener('click',e=>{
  const el=e.target.closest('button,a');if(!el)return;
  if(el.matches('[data-close]'))return closeModal();
  if(el.dataset.menuPage){closeModal();return navigate(el.dataset.menuPage)}
- if(el.id==='mobile-menu-button')return mobileMenu();
+ if(el.id==='mobile-menu-button'){if(window.matchMedia('(min-width:591px)').matches){document.body.classList.toggle('sidebar-collapsed');updateSidebarToggle()}else mobileMenu();return;}
  if(el.dataset.page)return navigate(el.dataset.page);
  if(el.dataset.switchAccount)return switchAccount(el.dataset.switchAccount);
  if(el.dataset.reprice){if(!requirePermission('sale.create'))return;const line=state.cart.find(i=>i.key===el.dataset.reprice);if(line)priceModal(line.id,line.key);return}
@@ -277,3 +277,6 @@ document.addEventListener('submit',e=>{if(e.target.id!=='demo-login-form')return
 document.addEventListener('click',e=>{if(e.target.closest('[data-demo-logout]')){sessionStorage.removeItem('qazi-demo-session');showLogin()}});
 document.addEventListener('keydown',e=>{if(document.getElementById('demo-login'))e.stopImmediatePropagation()},true);
 if(!sessionStorage.getItem('qazi-demo-session'))showLogin();
+
+function updateSidebarToggle(){const button=$('#mobile-menu-button');const desktop=window.matchMedia('(min-width:591px)').matches;button.setAttribute('aria-label',desktop?(document.body.classList.contains('sidebar-collapsed')?'Expand sidebar':'Collapse sidebar'):'Open menu');if(desktop){button.setAttribute('aria-expanded',String(!document.body.classList.contains('sidebar-collapsed')));button.setAttribute('aria-controls','workspace-sidebar');button.removeAttribute('aria-haspopup')}else{button.removeAttribute('aria-expanded');button.removeAttribute('aria-controls');button.setAttribute('aria-haspopup','dialog')}}
+window.matchMedia('(min-width:591px)').addEventListener('change',updateSidebarToggle);updateSidebarToggle();
