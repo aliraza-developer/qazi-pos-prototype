@@ -74,15 +74,15 @@ The prototype opens as **Salesman**. Use the account control in the header to sw
 
 | Capability | Salesman | Manager | Owner |
 | --- | --- | --- | --- |
-| Create, edit a draft, and complete sale invoices | Yes | No | No |
+| Create, edit a draft, and complete sale invoices | Yes | No | Yes |
 | View invoices and print receipts | Own only | All | All |
 | Manage products and purchases | No | Yes | Yes |
 | Manage customer/supplier accounts and payments | No | Yes | Yes |
-| Select a customer at checkout | Yes | No checkout | No checkout |
+| Select a customer at checkout | Yes | No checkout | Yes |
 | Store and profit reports | No | Yes | Yes |
 | Store settings and team-role assignments | No | No | Yes |
 
-Owner can assign roles in Settings → Team & access. At least one Owner must remain. Sale creation remains exclusive to the Salesman role. Routes, actions, forms, shortcuts, and sale mutation functions check the current permission; restriction is not just a hidden button. Invoice records include the creating user and operator. Drafts and held orders are isolated by demo user, and salesmen see/export only their own sales. Role changes and demo account selections are recorded locally in an access log.
+Owner can assign roles in Settings → Team & access. At least one Owner must remain. Store Owner is the super admin and can perform every action, including creating sales. Salesman can create sales with limited access; Manager cannot create sale invoices. Routes, actions, forms, shortcuts, and sale mutation functions check the current permission; restriction is not just a hidden button. Invoice records include the creating user and operator. Drafts and held orders are isolated by demo user, and salesmen see/export only their own sales. Role changes and demo account selections are recorded locally in an access log.
 
 The page and localStorage are under the browser user's control. These checks demonstrate intended RBAC behavior; production must authenticate users and enforce the same rules on every API and data query.
 
@@ -106,4 +106,4 @@ The smoke checks cover role-route/action/mutation restrictions, own-sales isolat
 
 ## Mobile navigation
 
-The bottom bar contains only primary tasks plus **More**. Salesman sees Point of sale and Sales history; Manager sees Sales history, Products and Purchases; Owner sees Sales history, Products and Reports. The hamburger in the header or More opens the same side menu for additional role-permitted screens, connection status, demo account switching and help. Settings, khata and other secondary tasks stay out of the bottom bar. Selecting a destination closes the menu; Escape, the close button, and the backdrop dismiss it. Desktop retains the full sidebar.
+The bottom bar contains only primary tasks plus **More**. Salesman sees Point of sale and Sales history; Manager sees Sales history, Products and Purchases; Owner sees Point of sale, Sales history and Reports. The hamburger in the header or More opens the same side menu for additional role-permitted screens, connection status, demo account switching and help. Settings, khata and other secondary tasks stay out of the bottom bar. Selecting a destination closes the menu; Escape, the close button, and the backdrop dismiss it. Desktop retains the full sidebar.
