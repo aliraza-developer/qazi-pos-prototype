@@ -70,19 +70,20 @@ The prototype source is stored in a private GitHub repository. Its sample produc
 
 ## Roles and permissions
 
-The prototype opens as **Salesman**. Use the account control in the header to switch demo identities. This control is intentionally available to demonstrate each role; it is not a login system.
+The prototype opens with demo login role selection. Use the account control in the header to switch demo identities. These controls demonstrate roles without real authentication.
 
 | Capability | Salesman | Manager | Owner |
 | --- | --- | --- | --- |
 | Create, edit a draft, and complete sale invoices | Yes | No | Yes |
-| View invoices and print receipts | Own only | All | All |
+| View invoice history | No | All | All |
+| Print just-completed checkout receipt | Yes | No checkout | Yes |
 | Manage products and purchases | No | Yes | Yes |
 | Manage customer/supplier accounts and payments | No | Yes | Yes |
 | Select a customer at checkout | Yes | No checkout | Yes |
 | Store and profit reports | No | Yes | Yes |
 | Store settings and team-role assignments | No | No | Yes |
 
-Owner can assign roles in Settings → Team & access. At least one Owner must remain. Store Owner is the super admin and can perform every action, including creating sales. Salesman can create sales with limited access; Manager cannot create sale invoices. Routes, actions, forms, shortcuts, and sale mutation functions check the current permission; restriction is not just a hidden button. Invoice records include the creating user and operator. Drafts and held orders are isolated by demo user, and salesmen see/export only their own sales. Role changes and demo account selections are recorded locally in an access log.
+Owner can assign roles in Settings → Team & access. At least one Owner must remain. Store Owner is the super admin and can perform every action, including creating sales. Salesman can create sales with limited access; Manager cannot create sale invoices. Routes, actions, forms, shortcuts, and sale mutation functions check the current permission; restriction is not just a hidden button. Invoice records include the creating user and operator. Drafts and held orders are isolated by demo user, and salespeople cannot view or export sales history. Role changes and demo account selections are recorded locally in an access log.
 
 The page and localStorage are under the browser user's control. These checks demonstrate intended RBAC behavior; production must authenticate users and enforce the same rules on every API and data query.
 
@@ -102,11 +103,11 @@ Existing browser data is upgraded in place: transaction history is retained, leg
 
 Desktop keeps the catalog and order side by side. At 900px and below, browsing and order review are separate steps with a clear Review order control. Phones show compact, full-width product rows, larger touch targets, role-appropriate bottom navigation, vertically stacked forms, and labeled record cards instead of wide tables. Group filters can scroll horizontally inside their own row. The permission comparison becomes labeled cards with a separate value for each role.
 
-The smoke checks cover role-route/action/mutation restrictions, own-sales isolation, owner role changes, mixed per-line prices, barcode prompts, stock reconciliation, customer collections, purchasing, exports, actual offline recovery, and layouts from 320px through 1440px.
+The smoke checks cover role-route/action/mutation restrictions, POS-only salesperson access, owner role changes, mixed per-line prices, barcode prompts, stock reconciliation, customer collections, purchasing, exports, actual offline recovery, and layouts from 320px through 1440px.
 
 ## Mobile navigation
 
-The bottom bar contains only primary tasks plus **More**. Salesman sees Point of sale and Sales history; Manager sees Sales history, Products and Purchases; Owner sees Point of sale, Sales history and Reports. The hamburger in the header or More opens the same side menu for additional role-permitted screens, connection status, demo account switching and help. Settings, khata and other secondary tasks stay out of the bottom bar. Selecting a destination closes the menu; Escape, the close button, and the backdrop dismiss it. Desktop retains the full sidebar.
+The bottom bar contains only primary tasks plus **More**. Salesperson sees Point of sale only; Manager sees Sales history, Products and Purchases; Owner sees Point of sale, Sales history and Reports. The hamburger in the header or More opens the same side menu for additional role-permitted screens, connection status, demo account switching and help. Settings, khata and other secondary tasks stay out of the bottom bar. Selecting a destination closes the menu; Escape, the close button, and the backdrop dismiss it. Desktop retains the full sidebar.
 
 ## Design QA refinements
 
@@ -143,3 +144,5 @@ GitHub Pages serves the static app from main. GitHub Pages has no built-in passw
 ## Owner dashboard
 
 Owner login opens Dashboard, also available in desktop navigation and the mobile primary bar. It defaults to today (Asia/Karachi), with a date selector, daily sales after discounts, payments at checkout, invoice count, unpaid amounts at checkout, a seven-day daily sales trend, payment breakdown and six recent invoices with receipt actions. Reports, sales history, new sale and sync status are accessible from the overview. Other roles cannot open this screen. Existing transactions drive every value; no fabricated growth rates are shown. Later ledger collections are separate from invoice payments to avoid double counting. This browser demo includes its own pending invoices; a production central dashboard cannot include sales still offline on other devices.
+
+Salesperson access is POS only: no sales history, dashboard, reports or sales exports, including their own past invoices. Checkout still displays and prints the just-completed receipt. Owner and Inventory Manager retain their existing history access.
