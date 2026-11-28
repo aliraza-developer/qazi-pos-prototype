@@ -139,3 +139,7 @@ The entry screen offers Owner, Salesperson, and Inventory Manager accounts. Cont
 Public source: https://github.com/aliraza-developer/qazi-pos-prototype
 
 GitHub Pages serves the static app from main. GitHub Pages has no built-in password protection for this public site. Real protected access requires server-side authentication or a hosting access-control service.
+
+## Owner dashboard
+
+Owner login opens Dashboard, also available in desktop navigation and the mobile primary bar. It defaults to today (Asia/Karachi), with a date selector, daily sales after discounts, payments at checkout, invoice count, unpaid amounts at checkout, a seven-day daily sales trend, payment breakdown and six recent invoices with receipt actions. Reports, sales history, new sale and sync status are accessible from the overview. Other roles cannot open this screen. Existing transactions drive every value; no fabricated growth rates are shown. Later ledger collections are separate from invoice payments to avoid double counting. This browser demo includes its own pending invoices; a production central dashboard cannot include sales still offline on other devices.
