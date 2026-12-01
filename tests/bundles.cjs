@@ -64,6 +64,7 @@ fs.mkdirSync(OUT,{recursive:true});
   await close();
 
   // Salesman route, action, and mutation restrictions for bundle management
+  assert.equal(await page.locator('#nav [data-page="bundles"]').count(),0);
   await page.evaluate(()=>{navigate('bundles');actions['add-bundle']();bundleModal();toggleBundleStatus('b1');});
   assert.equal(await page.evaluate(()=>currentPage),'pos');
   assert.equal(await page.locator('#bundle-form').count(),0);
@@ -73,11 +74,11 @@ fs.mkdirSync(OUT,{recursive:true});
   // 2. Inventory Manager bundle management, validations, and formula verification
   await account('manager-1');
   assert.equal(await page.locator('[data-page="pos"]').count(),0);
+  assert.equal(await page.locator('#nav [data-page="bundles"]').count(),1);
   await page.evaluate(()=>{addBundle('b1');completeSale(new FormData());});
   assert.equal(await page.locator('#item-price-form').count(),0);
 
-  await nav('products');
-  await page.locator('[data-inventory-tab="bundles"]').click();
+  await nav('bundles');
   assert.equal(await page.locator('h1').innerText(),'Product bundles');
   assert.equal(await page.locator('.metric').count(),4);
 
@@ -343,7 +344,7 @@ fs.mkdirSync(OUT,{recursive:true});
   // 6. Responsive layouts & metric card integrity from 320px to 1440px
   for(const width of [320,360,390,590,768,1024,1440]){
    await page.setViewportSize({width,height:900});
-   await page.evaluate(()=>navigate('bundles'));
+   await nav('bundles');
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`Bundles overflow at ${width}`);
    const clipped=await page.locator('.metric').evaluateAll(cards=>cards.flatMap(card=>{
     const c=card.getBoundingClientRect();
@@ -355,7 +356,7 @@ fs.mkdirSync(OUT,{recursive:true});
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`POS with bundles overflow at ${width}`);
   }
   await page.setViewportSize({width:1440,height:1000});
-  await page.evaluate(()=>navigate('bundles'));
+  await nav('bundles');
   await page.locator('#toast').evaluate(el=>el.classList.remove('visible'));
   await page.screenshot({path:path.join(OUT,'bundles-desktop.png'),fullPage:true,animations:'disabled'});
   await nav('pos');

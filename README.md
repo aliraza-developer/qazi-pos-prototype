@@ -31,6 +31,7 @@ Keyboard shortcuts: `/` search, `F2` new sale, `F8` checkout, `?` help, `Esc` cl
 - Point of sale: searchable catalog, categories, stock indicators, per-item price selection, customer selection, quantity controls, fixed discount, hold/resume one draft, cash/card/khata checkout, printable receipts.
 - Sales history: searchable invoices, payment and synchronization status, receipt reprint, CSV export.
 - Products: search, regular/discounted/wholesale prices, stock, product create/edit, unique SKU/barcode checks, CSV export.
+- Product bundles: virtual bundle definitions, component selection, regular/discounted/wholesale bundle pricing, dynamic availability, CSV export.
 - Purchases: supplier invoice, multiple lines, cash/credit purchase, stock and cost updates, invoice details.
 - Customer khata: customer and supplier accounts, opening balances, running ledger, payments, ledger CSV export.
 - Reports: current period sales, transactions, average basket, gross profit, daily chart, category totals, CSV export.
@@ -154,7 +155,7 @@ Desktop navigation starts collapsed to a 76px icon rail. The header hamburger ex
 
 ## Product bundles
 
-Owner and Inventory Manager can create, view, edit, search, export, and activate/deactivate **Product bundles** from **Products → Product bundles** (`#bundles`). Each bundle combines multiple existing catalog products with configurable component quantities, a unique SKU, optional barcode, optional Group/Subgroup classification, and explicit Regular (`R1`), Discounted (`R2`), and Wholesale (`R3`) selling prices. Nested bundles are not supported.
+Owner and Inventory Manager can create, view, edit, search, export, and activate/deactivate **Product bundles** from the **Product bundles** navigation link (`#bundles`, also accessible via **Products**). Each bundle combines multiple existing catalog products with configurable component quantities, a unique SKU, optional barcode, optional Group/Subgroup classification, and explicit Regular (`R1`), Discounted (`R2`), and Wholesale (`R3`) selling prices. Nested bundles are not supported.
 
 Bundles are virtual sellable items and never store independent stock quantities. Available bundle quantity is calculated dynamically from current local component stock:
 
