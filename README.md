@@ -31,6 +31,7 @@ Keyboard shortcuts: `/` search, `F2` new sale, `F8` checkout, `?` help, `Esc` cl
 - Point of sale: searchable catalog, categories, stock indicators, per-item price selection, customer selection, quantity controls, fixed discount, hold/resume one draft, cash/card/khata checkout, printable receipts.
 - Sales history: searchable invoices, payment and synchronization status, receipt reprint, CSV export.
 - Products: search, regular/discounted/wholesale prices, stock, product create/edit, unique SKU/barcode checks, CSV export.
+- Product bundles: virtual bundle definitions, component selection, regular/discounted/wholesale bundle pricing, dynamic availability, CSV export.
 - Purchases: supplier invoice, multiple lines, cash/credit purchase, stock and cost updates, invoice details.
 - Customer khata: customer and supplier accounts, opening balances, running ledger, payments, ledger CSV export.
 - Reports: current period sales, transactions, average basket, gross profit, daily chart, category totals, CSV export.
@@ -54,6 +55,7 @@ The demo blocks quantities beyond this device’s stock and duplicate product co
 - `sw.js` — cached local application shell for offline reloads.
 - `favicon.svg` — local brand mark.
 - `tests/smoke.cjs` — browser workflow checks; uses Playwright if available.
+- `tests/bundles.cjs` — product bundle CRUD, virtual inventory, shared-component validation, snapshots, offline sales, RBAC, and responsive checks.
 
 ## Check
 
@@ -62,6 +64,7 @@ node --check app.js
 node --check sw.js
 # With a local server running and Playwright installed:
 node tests/smoke.cjs
+node tests/bundles.cjs
 ```
 
 Set `POS_URL`, `PLAYWRIGHT_CHROME`, or `PLAYWRIGHT_MODULE` when needed. Tests use an isolated browser context and never modify your normal demo data.
@@ -78,6 +81,7 @@ The prototype opens with demo login role selection. Use the account control in t
 | View invoice history | No | All | All |
 | Print just-completed checkout receipt | Yes | No checkout | Yes |
 | Manage products and purchases | No | Yes | Yes |
+| Manage product bundles | No | Yes | Yes |
 | Manage customer/supplier accounts and payments | No | Yes | Yes |
 | Select a customer at checkout | Yes | No checkout | Yes |
 | Store and profit reports | No | Yes | Yes |
@@ -148,3 +152,15 @@ Owner login opens Dashboard, also available in desktop navigation and the mobile
 Salesperson access is POS only: no sales history, dashboard, reports or sales exports, including their own past invoices. Checkout still displays and prints the just-completed receipt. Owner and Inventory Manager retain their existing history access.
 
 Desktop navigation starts collapsed to a 76px icon rail. The header hamburger expands or collapses the sidebar, with accessible state and icon tooltips. The chosen state stays while navigating and resets to collapsed on a fresh page load. On phones, the hamburger continues opening the existing navigation drawer.
+
+## Product bundles
+
+Owner and Inventory Manager can create, view, edit, search, export, and activate/deactivate **Product bundles** from the **Product bundles** navigation link (`#bundles`, also accessible via **Products**). Each bundle combines multiple existing catalog products with configurable component quantities, a unique SKU, optional barcode, optional Group/Subgroup classification, and explicit Regular (`R1`), Discounted (`R2`), and Wholesale (`R3`) selling prices. Nested bundles are not supported.
+
+Bundles are virtual sellable items and never store independent stock quantities. Available bundle quantity is calculated dynamically from current local component stock:
+
+`availableBundles = min(floor(componentStock / requiredQuantity))`
+
+Component costs and individual tier totals are calculated dynamically for comparison and update automatically when supplier purchases change component stock or weighted-average cost. Deactivating a component product is blocked while any active bundle depends on it.
+
+In Point of sale, Salesperson and Owner can search bundles by name, SKU, or barcode, inspect included components, choose Regular/Discounted/Wholesale pricing per line, and sell bundles alongside individual products across cash, card, and khata workflows (online and offline). Aggregate component demand is validated across the entire order—including multiple bundles sharing components plus standalone lines—and revalidated atomically right before completing checkout so failed checkouts never partially mutate inventory or ledgers. Completed invoices capture immutable snapshots of the bundle name, selling price, component quantities, and component unit costs at the time of sale, rendering each bundle as a single priced receipt line with included components listed underneath and avoiding any revenue or cost double-counting in reports. Run `node tests/bundles.cjs` to verify bundle workflows end to end.
